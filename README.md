@@ -1,8 +1,14 @@
-## 👋 Hi, I'm Icebingk (ADBD)
+<div align="center">
 
-<p align="left">
-  <img src="https://komarev.com/ghpvc/?username=Icebingk&label=Profile%20Views&color=0e75b6&style=flat" alt="Profile Views" />
-</p>
+# 👋 Hi, I'm Icebingk
+
+### 🌐 个人主页 → [icebingk.github.io](https://icebingk.github.io)
+
+[![Website](https://img.shields.io/badge/🚀%20访问主页-icebingk.github.io-0071e3?style=for-the-badge)](https://icebingk.github.io)
+
+</div>
+
+---
 
 🎓 **广东工业大学** 集成电路学院 · 集成电路设计与集成系统专业（本科在读）  
 💻 专注于 **FPGA 开发**、**嵌入式系统** 与 **软硬协同设计**  
@@ -32,11 +38,11 @@
 
 | Project | Description | Tech | Status |
 |---------|-------------|------|--------|
-| [**2025 全国电子设计大赛**](https://github.com/Icebingk/National_Electronic_Competition) ⭐2 | FPGA+STM32 混合架构，SPI/I2C/UART/DSP/FIR 滤波器 | FPGA · C · STM32 | ✅ Completed |
-| [**FPGA 程序设计**](https://github.com/Icebingk/FPGA_design) | RISC-V 软核·HDMI 视频输出·时钟管理 | VHDL · Verilog · RISC-V | 🟢 Active |
-| [**2024 电赛信号题**](https://github.com/Icebingk/lyk) | 信号处理方案，硬件设计 + Python 算法验证 | Assembly · Python | ✅ Completed |
-| [**基本人机接口实验**](https://icebingk.github.io/projects/basic-hmi-experiment/) | PSoC 5LP 前后台事件驱动，PWM 调光，LCD 进度条 | C · PSoC 5LP | ✅ Completed |
-| [**个人技术博客**](https://icebingk.github.io) | Jekyll + GitHub Pages，双主题深色模式 | Jekyll · CSS · JS | 🟢 Active |
+| [**2025 全国电子设计大赛**](https://github.com/Icebingk/National_Electronic_Competition) ⭐2 | FPGA+STM32 混合架构，SPI/I2C/UART/DSP/FIR 滤波器 | FPGA · C · STM32 | ✅ |
+| [**FPGA 程序设计**](https://github.com/Icebingk/FPGA_design) | RISC-V 软核·HDMI 视频输出·时钟管理 | VHDL · Verilog · RISC-V | 🟢 |
+| [**2024 电赛信号题**](https://github.com/Icebingk/lyk) | 信号处理方案，硬件设计 + Python 算法验证 | Assembly · Python | ✅ |
+| [**基本人机接口实验**](https://icebingk.github.io/projects/basic-hmi-experiment/) | PSoC 5LP 前后台事件驱动，PWM 调光，LCD 进度条 | C · PSoC 5LP | ✅ |
+| [**个人技术博客**](https://icebingk.github.io) | Jekyll + GitHub Pages，双主题深色模式 | Jekyll · CSS · JS | 🟢 |
 
 ---
 
@@ -58,3 +64,4 @@
 ---
 
 > *"Stay hungry, stay foolish." — Steve Jobs*
+
