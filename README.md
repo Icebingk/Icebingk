@@ -58,7 +58,7 @@
 
 ### 📫 Contact
 
-- 📧 Email: `your-email@example.com`
+- 📧 Email: `z1520349663@163.com`
 - 🌐 Blog: [icebingk.github.io](https://icebingk.github.io)
 - 📍 Guangzhou, China
 
