@@ -11,6 +11,12 @@
 [![Nowcoder Quiz](https://img.shields.io/badge/🧠%20牛客专项题库-764%20题在线刷题-059669?style=for-the-badge)](https://icebingk.github.io/nowcoder-quiz/)
 [![Blog](https://img.shields.io/badge/📝%20技术笔记-Blog-4f46e5?style=for-the-badge)](https://icebingk.github.io/blog/)
 
+<br/>
+
+<a href="https://icebingk.github.io/projects/">
+  <img src="./assets/code-showcase.svg" alt="Icebingk 真实硬件 RTL 代码动态展示：uart_rx.v / mem_ecc_check.v / FIR.v" width="100%" />
+</a>
+
 </div>
 
 ---

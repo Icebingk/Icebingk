@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="332" viewBox="0 0 860 332" role="img" aria-label="Icebingk 真实硬件 RTL 代码动态展示：uart_rx.v, mem_ecc_check.v, FIR.v">
+  <defs>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="2" y="2" width="856" height="328" rx="14"/>
+    </clipPath>
+    <clipPath id="bodyClip">
+      <rect x="2" y="46" width="856" height="248"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    .tab-text { font-size: 12px; font-weight: 600; fill: #94a3b8; }
+    .ln { font-size: 12px; fill: #475569; text-anchor: end; }
+    .code { font-size: 12.6px; fill: #e2e8f0; }
+    .kw { fill: #ff7b72; font-weight: 600; }
+    .num { fill: #79c0ff; }
+    .str { fill: #a5d6ff; }
+    .cm { fill: #8b949e; font-style: italic; }
+    .fn { fill: #d2a8ff; }
+    .meta { font-size: 11.5px; fill: #94a3b8; }
+    .meta-strong { fill: #e2e8f0; font-weight: 600; }
+    .badge-txt { font-size: 11px; font-weight: 700; fill: #7dd3fc; }
+    .status-txt { font-size: 12px; fill: #94a3b8; }
+    .status-link { font-size: 12px; font-weight: 700; fill: #38bdf8; }
+
+    /* 18s total cycle = 3 slides x 6s each */
+    .slide-1 { opacity: 0; animation: showSlide1 18s linear infinite; }
+    .slide-2 { opacity: 0; animation: showSlide2 18s linear infinite; }
+    .slide-3 { opacity: 0; animation: showSlide3 18s linear infinite; }
+
+    .tab-hl-1 { opacity: 0; animation: showSlide1 18s linear infinite; }
+    .tab-hl-2 { opacity: 0; animation: showSlide2 18s linear infinite; }
+    .tab-hl-3 { opacity: 0; animation: showSlide3 18s linear infinite; }
+
+    .tab-lbl-1 { animation: tabBright1 18s linear infinite; }
+    .tab-lbl-2 { animation: tabBright2 18s linear infinite; }
+    .tab-lbl-3 { animation: tabBright3 18s linear infinite; }
+
+    .prog-bar {
+      transform-box: fill-box;
+      transform-origin: 0% 50%;
+      animation: progSweep 6s linear infinite;
+    }
+
+    .scan-beam {
+      animation: scanSweep 6s cubic-bezier(.22, .61, .36, 1) infinite;
+    }
+
+    /* Per-line subtle cascade synced to every 6s slide boundary */
+    .line-r { opacity: 0; animation: lineCascade 6s ease-out infinite; }
+    .d1  { animation-delay: 0.05s; }
+    .d2  { animation-delay: 0.11s; }
+    .d3  { animation-delay: 0.17s; }
+    .d4  { animation-delay: 0.23s; }
+    .d5  { animation-delay: 0.29s; }
+    .d6  { animation-delay: 0.35s; }
+    .d7  { animation-delay: 0.41s; }
+    .d8  { animation-delay: 0.47s; }
+    .d9  { animation-delay: 0.53s; }
+    .d10 { animation-delay: 0.59s; }
+
+    .caret { animation: caretBlink 1s steps(2, start) infinite; }
+    .live-dot { animation: dotPulse 1.8s ease-in-out infinite; }
+
+    .w1 { transform-box: fill-box; transform-origin: 50% 100%; animation: waveBar 1.3s ease-in-out infinite; }
+    .w2 { transform-box: fill-box; transform-origin: 50% 100%; animation: waveBar 1.3s ease-in-out 0.18s infinite; }
+    .w3 { transform-box: fill-box; transform-origin: 50% 100%; animation: waveBar 1.3s ease-in-out 0.36s infinite; }
+    .w4 { transform-box: fill-box; transform-origin: 50% 100%; animation: waveBar 1.3s ease-in-out 0.54s infinite; }
+
+    @keyframes showSlide1 {
+      0%, 31.8%   { opacity: 1; }
+      33.3%, 98.8% { opacity: 0; }
+      100%        { opacity: 1; }
+    }
+    @keyframes showSlide2 {
+      0%, 33.2%   { opacity: 0; }
+      33.4%, 65.2% { opacity: 1; }
+      66.7%, 100% { opacity: 0; }
+    }
+    @keyframes showSlide3 {
+      0%, 66.6%   { opacity: 0; }
+      66.8%, 98.6% { opacity: 1; }
+      100%        { opacity: 0; }
+    }
+
+    @keyframes tabBright1 {
+      0%, 33.2% { fill: #f8fafc; }
+      33.3%, 100% { fill: #94a3b8; }
+    }
+    @keyframes tabBright2 {
+      0%, 33.2% { fill: #94a3b8; }
+      33.3%, 66.6% { fill: #f8fafc; }
+      66.7%, 100% { fill: #94a3b8; }
+    }
+    @keyframes tabBright3 {
+      0%, 66.6% { fill: #94a3b8; }
+      66.7%, 100% { fill: #f8fafc; }
+    }
+
+    @keyframes progSweep {
+      0%   { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+
+    @keyframes scanSweep {
+      0%   { transform: translateY(0); opacity: 0.95; }
+      14%  { transform: translateY(215px); opacity: 0; }
+      100% { transform: translateY(215px); opacity: 0; }
+    }
+
+    @keyframes lineCascade {
+      0%   { opacity: 0; transform: translateX(-8px); }
+      6%   { opacity: 1; transform: translateX(0); }
+      95%  { opacity: 1; transform: translateX(0); }
+      100% { opacity: 0; transform: translateX(0); }
+    }
+
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes waveBar {
+      0%, 100% { transform: scaleY(0.35); opacity: 0.5; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide-1, .tab-hl-1, .line-r { opacity: 1 !important; animation: none !important; transform: none !important; }
+      .slide-2, .slide-3, .tab-hl-2, .tab-hl-3, .scan-beam { opacity: 0 !important; animation: none !important; }
+      .prog-bar, .caret, .live-dot, .w1, .w2, .w3, .w4 { animation: none !important; }
+    }
+  </style>
+
+  <!-- Outer Card -->
+  <g clip-path="url(#cardClip)">
+    <rect x="2" y="2" width="856" height="328" rx="14" fill="#0b1120"/>
+
+    <!-- Top Window Chrome -->
+    <rect x="2" y="2" width="856" height="44" fill="#111827"/>
+    <circle cx="24" cy="24" r="5" fill="#ef4444" opacity="0.85"/>
+    <circle cx="42" cy="24" r="5" fill="#f59e0b" opacity="0.85"/>
+    <circle cx="60" cy="24" r="5" fill="#10b981" opacity="0.85"/>
+
+    <!-- Active Tab Highlights -->
+    <g class="tab-hl-1">
+      <rect x="82" y="2" width="118" height="44" fill="#0b1120"/>
+      <rect x="82" y="2" width="118" height="2.5" fill="url(#accentGrad)"/>
+    </g>
+    <g class="tab-hl-2">
+      <rect x="200" y="2" width="154" height="44" fill="#0b1120"/>
+      <rect x="200" y="2" width="154" height="2.5" fill="url(#accentGrad)"/>
+    </g>
+    <g class="tab-hl-3">
+      <rect x="354" y="2" width="94" height="44" fill="#0b1120"/>
+      <rect x="354" y="2" width="94" height="2.5" fill="url(#accentGrad)"/>
+    </g>
+
+    <!-- Tab Labels -->
+    <text x="141" y="28" text-anchor="middle" class="mono tab-text tab-lbl-1">uart_rx.v</text>
+    <text x="277" y="28" text-anchor="middle" class="mono tab-text tab-lbl-2">mem_ecc_check.v</text>
+    <text x="401" y="28" text-anchor="middle" class="mono tab-text tab-lbl-3">FIR.v</text>
+
+    <!-- Live Pill Right -->
+    <rect x="748" y="13" width="94" height="22" rx="11" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="763" cy="24" r="3" fill="#38bdf8" class="live-dot"/>
+    <text x="773" y="28" class="mono" font-size="11" font-weight="600" fill="#7dd3fc">RTL LIVE</text>
+
+    <!-- Progress Track -->
+    <rect x="2" y="46" width="856" height="2" fill="#1e293b"/>
+    <rect x="2" y="46" width="856" height="2" fill="url(#accentGrad)" class="prog-bar"/>
+
+    <!-- Sub Meta Bar Background -->
+    <rect x="2" y="48" width="856" height="30" fill="#0f172a" fill-opacity="0.72"/>
+    <line x1="2" y1="78" x2="858" y2="78" stroke="#1e293b" stroke-width="1"/>
+
+    <!-- Scan Light Beam -->
+    <g clip-path="url(#bodyClip)">
+      <rect x="2" y="78" width="856" height="58" fill="url(#scanGrad)" class="scan-beam"/>
+    </g>
+
+    <!-- ==================== SLIDE 1: uart_rx.v ==================== -->
+    <g class="slide-1">
+      <text x="20" y="67" class="mono meta">uart / src / <tspan class="meta-strong">uart_rx.v</tspan></text>
+      <rect x="778" y="54" width="64" height="18" rx="5" fill="#38bdf8" fill-opacity="0.15"/>
+      <text x="810" y="67" text-anchor="middle" class="mono badge-txt">Verilog</text>
+
+      <g class="line-r d1"><text x="38" y="102" class="mono ln">01</text><text x="52" y="102" xml:space="preserve" class="mono code"><tspan class="cm">// 两级同步器捕获起始位下降沿，抑制亚稳态与毛刺</tspan></text></g>
+      <g class="line-r d2"><text x="38" y="122" class="mono ln">02</text><text x="52" y="122" xml:space="preserve" class="mono code"><tspan class="kw">always</tspan> @(<tspan class="kw">posedge</tspan> sys_clk <tspan class="kw">or</tspan> <tspan class="kw">negedge</tspan> rst_n) <tspan class="kw">begin</tspan></text></g>
+      <g class="line-r d3"><text x="38" y="142" class="mono ln">03</text><text x="52" y="142" xml:space="preserve" class="mono code">    <tspan class="kw">if</tspan> (!rst_n) <tspan class="kw">begin</tspan>  rx_r1 &lt;= <tspan class="num">1'b1</tspan>;  rx_r2 &lt;= <tspan class="num">1'b1</tspan>;  <tspan class="kw">end</tspan></text></g>
+      <g class="line-r d4"><text x="38" y="162" class="mono ln">04</text><text x="52" y="162" xml:space="preserve" class="mono code">    <tspan class="kw">else</tspan>        <tspan class="kw">begin</tspan>  rx_r1 &lt;= rx;    rx_r2 &lt;= rx_r1; <tspan class="kw">end</tspan></text></g>
+      <g class="line-r d5"><text x="38" y="182" class="mono ln">05</text><text x="52" y="182" xml:space="preserve" class="mono code"><tspan class="kw">end</tspan></text></g>
+      <g class="line-r d6"><text x="38" y="202" class="mono ln">06</text><text x="52" y="202" xml:space="preserve" class="mono code"><tspan class="kw">assign</tspan> rx_nege = ~rx_r1 &amp;&amp; rx_r2;  <tspan class="cm">// 115200 bps @ 50 MHz 中点采样</tspan></text></g>
+      <g class="line-r d7"><text x="38" y="222" class="mono ln">07</text><text x="52" y="222" xml:space="preserve" class="mono code"><tspan class="kw">always</tspan> @(<tspan class="kw">posedge</tspan> sys_clk <tspan class="kw">or</tspan> <tspan class="kw">negedge</tspan> rst_n) <tspan class="kw">begin</tspan></text></g>
+      <g class="line-r d8"><text x="38" y="242" class="mono ln">08</text><text x="52" y="242" xml:space="preserve" class="mono code">    <tspan class="kw">if</tspan> (!rst_n)                                       rx_temp &lt;= <tspan class="num">8'd0</tspan>;</text></g>
+      <g class="line-r d9"><text x="38" y="262" class="mono ln">09</text><text x="52" y="262" xml:space="preserve" class="mono code">    <tspan class="kw">else if</tspan> (cstate == DATA &amp;&amp; cnt_baud == (MAX_1bit &gt;&gt; <tspan class="num">1</span>)) rx_temp[cnt_bit] &lt;= rx_r1;</text></g>
+      <g class="line-r d10"><text x="38" y="282" class="mono ln">10</text><text x="52" y="282" xml:space="preserve" class="mono code"><tspan class="kw">assign</tspan> check_val = (CHECK_BIT == <tspan class="str">"Odd"</tspan>) ? ~^rx_temp : ^rx_temp;</text><rect x="528" y="270" width="7" height="14" rx="1.5" fill="#38bdf8" class="caret"/></g>
+
+      <rect x="2" y="294" width="856" height="36" fill="#111827"/>
+      <text x="42" y="316" class="sans status-txt">UART 全流程 IC 设计 · 64-Byte FIFO · RTL→GDSII · Setup +9.77 ns · 0.23 mW</text>
+      <text x="842" y="316" text-anchor="end" class="sans status-link">icebingk.github.io/projects/uart-asic →</text>
+    </g>
+
+    <!-- ==================== SLIDE 2: mem_ecc_check.v ==================== -->
+    <g class="slide-2">
+      <text x="20" y="67" class="mono meta">sram_controller / src / rtl / core / <tspan class="meta-strong">mem_ecc_check_o_new.v</tspan></text>
+      <rect x="778" y="54" width="64" height="18" rx="5" fill="#38bdf8" fill-opacity="0.15"/>
+      <text x="810" y="67" text-anchor="middle" class="mono badge-txt">Verilog</text>
+
+      <g class="line-r d1"><text x="38" y="102" class="mono ln">01</text><text x="52" y="102" xml:space="preserve" class="mono code"><tspan class="cm">// Hamming (72, 64) SEC-DED 伴随式计算与单比特自动翻转纠错</tspan></text></g>
+      <g class="line-r d2"><text x="38" y="122" class="mono ln">02</text><text x="52" y="122" xml:space="preserve" class="mono code"><tspan class="kw">always</tspan> @(*) chkbits_comp = (!sram_rst) ? <tspan class="num">8'b0</tspan> : (chkbits_new ^ chkbits_old);</text></g>
+      <g class="line-r d3"><text x="38" y="142" class="mono ln">03</text><text x="52" y="142" xml:space="preserve" class="mono code"><tspan class="kw">always</tspan> @(*) <tspan class="kw">begin</tspan></text></g>
+      <g class="line-r d4"><text x="38" y="162" class="mono ln">04</text><text x="52" y="162" xml:space="preserve" class="mono code">    data_chk_out_r = data_chk_out_w;</text></g>
+      <g class="line-r d5"><text x="38" y="182" class="mono ln">05</text><text x="52" y="182" xml:space="preserve" class="mono code">    <tspan class="kw">case</tspan> (chkbits_comp[<tspan class="num">7</span>])</text></g>
+      <g class="line-r d6"><text x="38" y="202" class="mono ln">06</text><text x="52" y="202" xml:space="preserve" class="mono code">        <tspan class="num">1'b1</tspan>: <tspan class="kw">if</tspan> (chkbits_comp[<tspan class="num">6</span>:<tspan class="num">0</span>] &lt;= <tspan class="num">71</span>) <tspan class="kw">begin</tspan></text></g>
+      <g class="line-r d7"><text x="38" y="222" class="mono ln">07</text><text x="52" y="222" xml:space="preserve" class="mono code">            sbit_err_r = <tspan class="num">1'b1</tspan>;  dbit_err_r = <tspan class="num">1'b0</tspan>;</text></g>
+      <g class="line-r d8"><text x="38" y="242" class="mono ln">08</text><text x="52" y="242" xml:space="preserve" class="mono code">            data_chk_out_r[chkbits_comp[<tspan class="num">6</span>:<tspan class="num">0</span>] - <tspan class="num">1</span>] = ~data_chk_out_r[chkbits_comp[<tspan class="num">6</span>:<tspan class="num">0</span>] - <tspan class="num">1</span>];</text></g>
+      <g class="line-r d9"><text x="38" y="262" class="mono ln">09</text><text x="52" y="262" xml:space="preserve" class="mono code">        <tspan class="kw">end</tspan> <tspan class="kw">else</tspan> <tspan class="kw">begin</tspan>  sbit_err_r = <tspan class="num">1'b0</tspan>;  dbit_err_r = <tspan class="num">1'b1</tspan>;  <tspan class="kw">end</tspan></text></g>
+      <g class="line-r d10"><text x="38" y="282" class="mono ln">10</text><text x="52" y="282" xml:space="preserve" class="mono code">        <tspan class="num">1'b0</tspan>: <tspan class="kw">begin</tspan>  sbit_err_r = <tspan class="num">1'b0</tspan>;  dbit_err_r = (chkbits_comp[<tspan class="num">6</span>:<tspan class="num">0</span>] != <tspan class="num">7'd0</span>); <tspan class="kw">end</tspan></text><rect x="650" y="270" width="7" height="14" rx="1.5" fill="#38bdf8" class="caret"/></g>
+
+      <rect x="2" y="294" width="856" height="36" fill="#111827"/>
+      <text x="42" y="316" class="sans status-txt">16 端口共享 SRAM 控制器 · 300 MHz · 32–64 块 SRAM · SP / WRR QoS</text>
+      <text x="842" y="316" text-anchor="end" class="sans status-link">icebingk.github.io/projects/sram-controller →</text>
+    </g>
+
+    <!-- ==================== SLIDE 3: FIR.v ==================== -->
+    <g class="slide-3">
+      <text x="20" y="67" class="mono meta">National_Electronic_Competition / FPGA / DSP / <tspan class="meta-strong">FIR.v</tspan></text>
+      <rect x="778" y="54" width="64" height="18" rx="5" fill="#38bdf8" fill-opacity="0.15"/>
+      <text x="810" y="67" text-anchor="middle" class="mono badge-txt">Verilog</text>
+
+      <g class="line-r d1"><text x="38" y="102" class="mono ln">01</text><text x="52" y="102" xml:space="preserve" class="mono code"><tspan class="cm">// 参数化多抽头流水线 FIR：补偿乘法器 IP 固有延迟 (MULT_LATENCY = 3)</tspan></text></g>
+      <g class="line-r d2"><text x="38" y="122" class="mono ln">02</text><text x="52" y="122" xml:space="preserve" class="mono code"><tspan class="kw">genvar</tspan> k;  <tspan class="kw">generate</tspan></text></g>
+      <g class="line-r d3"><text x="38" y="142" class="mono ln">03</text><text x="52" y="142" xml:space="preserve" class="mono code">    <tspan class="kw">for</tspan> (k = <tspan class="num">0</span>; k &lt; TAPS; k = k + <tspan class="num">1</span>) <tspan class="kw">begin</tspan> : acc_pipe_gen</text></g>
+      <g class="line-r d4"><text x="38" y="162" class="mono ln">04</text><text x="52" y="162" xml:space="preserve" class="mono code">        <tspan class="kw">always</tspan> @(<tspan class="kw">posedge</tspan> sys_clk <tspan class="kw">or</tspan> <tspan class="kw">negedge</tspan> rst_n) <tspan class="kw">begin</tspan></text></g>
+      <g class="line-r d5"><text x="38" y="182" class="mono ln">05</text><text x="52" y="182" xml:space="preserve" class="mono code">            <tspan class="kw">if</tspan> (!rst_n)                              acc_pipe[k] &lt;= <tspan class="num">0</span>;</text></g>
+      <g class="line-r d6"><text x="38" y="202" class="mono ln">06</text><text x="52" y="202" xml:space="preserve" class="mono code">            <tspan class="kw">else if</tspan> (enable &amp;&amp; valid_pipe[k + MULT_LATENCY])</text></g>
+      <g class="line-r d7"><text x="38" y="222" class="mono ln">07</text><text x="52" y="222" xml:space="preserve" class="mono code">                acc_pipe[k] &lt;= (k == <tspan class="num">0</span>) ? mult_result[k] : (acc_pipe[k-<tspan class="num">1</span>] + mult_result[k]);</text></g>
+      <g class="line-r d8"><text x="38" y="242" class="mono ln">08</text><text x="52" y="242" xml:space="preserve" class="mono code">        <tspan class="kw">end</tspan>  <tspan class="kw">end</tspan>  <tspan class="kw">endgenerate</tspan></text></g>
+      <g class="line-r d9"><text x="38" y="262" class="mono ln">09</text><text x="52" y="262" xml:space="preserve" class="mono code"><tspan class="cm">// 对齐有效节拍并截取高位输出 14-bit 定点结果 (Python Kaiser 窗 Q31 .coe)</tspan></text></g>
+      <g class="line-r d10"><text x="38" y="282" class="mono ln">10</text><text x="52" y="282" xml:space="preserve" class="mono code">data_out &lt;= acc_pipe[TAPS-<tspan class="num">1</span>][Scale_factor-<tspan class="num">1</span> : Scale_factor-<tspan class="num">14</span>];  data_ready &lt;= valid_pipe[TAPS+<tspan class="num">3</span>];</text><rect x="780" y="270" width="7" height="14" rx="1.5" fill="#38bdf8" class="caret"/></g>
+
+      <rect x="2" y="294" width="856" height="36" fill="#111827"/>
+      <text x="42" y="316" class="sans status-txt">2025 全国电赛信号链 · FPGA + STM32 · AD9226 / DA9764 · 流水线 FIR</text>
+      <text x="842" y="316" text-anchor="end" class="sans status-link">icebingk.github.io/projects →</text>
+    </g>
+
+    <!-- Bottom Border & Animated Signal Pulse Bars (Always Visible) -->
+    <line x1="2" y1="294" x2="858" y2="294" stroke="#1e293b" stroke-width="1"/>
+    <g transform="translate(18, 306)">
+      <rect x="0"  y="0" width="2.4" height="11" rx="1" fill="#38bdf8" class="w1"/>
+      <rect x="4"  y="0" width="2.4" height="11" rx="1" fill="#38bdf8" class="w2"/>
+      <rect x="8"  y="0" width="2.4" height="11" rx="1" fill="#38bdf8" class="w3"/>
+      <rect x="12" y="0" width="2.4" height="11" rx="1" fill="#38bdf8" class="w4"/>
+    </g>
+  </g>
+
+  <!-- Crisp Outer Hairline Border -->
+  <rect x="2" y="2" width="856" height="328" rx="14" fill="none" stroke="#334155" stroke-opacity="0.7" stroke-width="1.2"/>
+</svg>
