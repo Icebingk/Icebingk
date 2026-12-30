@@ -13,8 +13,8 @@
 
 <br/>
 
-<a href="https://icebingk.github.io/projects/">
-  <img src="./assets/code-showcase.svg" alt="Icebingk 真实硬件 RTL 代码动态展示：uart_rx.v / mem_ecc_check.v / FIR.v" width="100%" />
+<a href="https://icebingk.github.io/">
+  <img src="./assets/code-showcase.svg" alt="Icebingk 3D 立体悬浮芯片与硬件系统全息展示" width="100%" />
 </a>
 
 </div>
